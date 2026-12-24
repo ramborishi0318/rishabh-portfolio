@@ -17,7 +17,7 @@ export const PROFILE = {
 
 export const HERO_STATS = [
   { label: 'IEEE Publication', value: 'AIMV 2025', detail: 'Smart Ambulance Routing' },
-  { label: 'Ensemble RMSLE', value: '0.2591', detail: '4-Model Demand Forecast' },
+  { label: 'Ensemble RMSLE', value: '0.2722', detail: '4-Model Demand Forecast' },
   { label: 'Verified Certs', value: '10', detail: 'Meta · IBM · Vanderbilt' },
 ];
 
@@ -62,28 +62,28 @@ export const PROJECTS = [
     category: 'Machine Learning',
     featured: false,
     summary:
-      'End-to-end hourly demand forecasting system benchmarking XGBoost, Gradient Boosting, CatBoost, and Random Forest (0.2591 RMSLE ensemble) and serving all four models in a live Streamlit + Plotly studio.',
+      'End-to-end hourly demand forecasting system benchmarking XGBoost, Gradient Boosting, CatBoost, and Random Forest on 10,886 records (0.2722 weighted ensemble RMSLE) with a live Streamlit + Plotly studio.',
     stack: ['Python', 'Pandas', 'Scikit-learn', 'XGBoost', 'CatBoost', 'Streamlit', 'Plotly'],
     liveUrl: 'https://bikeren.streamlit.app/',
     githubUrl: 'https://github.com/ramborishi0318/Bike-Rental',
     metrics: [
-      { label: 'Ensemble RMSLE', value: '0.2591' },
-      { label: 'XGBoost RMSLE', value: '0.2773' },
-      { label: 'Deployed Suite', value: '4-Model Avg' },
-      { label: 'Live Dataset', value: '12,980 hrs' },
+      { label: 'Ensemble RMSLE', value: '0.2722' },
+      { label: 'XGBoost RMSLE', value: '0.2737' },
+      { label: 'Train Rows', value: '10,886' },
+      { label: 'Test Rows', value: '6,493' },
     ],
     highlights: [
-      'Engineered temporal features (hour, day, month, year, weekday) from datetime, removed target-leaking casual/registered columns, and applied log1p(count) normalization.',
-      'Evaluated four models in the benchmark study on an 80:20 validation split (10,886 train / 6,493 test, random_state=42): XGBoost (0.2773), Gradient Boosting (0.2824), CatBoost (0.2825), and Random Forest (0.4400).',
-      'Averaged all four models into an ensemble reducing benchmark validation RMSLE to 0.2591 overall.',
-      'Serialized all four trained regressors (XGBoost, Gradient Boosting, CatBoost, Random Forest) via train_ensemble.py powering the live Streamlit + Plotly Demand Studio with per-model predictions, 24h forecast curves, and validation benchmarks.',
+      'Engineered temporal features (hour, day, month, year, weekday) from datetime, removed target-leaking casual/registered columns, and applied log1p(count) normalization across 10,886 train / 6,493 test rows.',
+      'Evaluated four models on a fixed 80:20 validation split (8,708 train / 2,178 val, random_state=42): XGBoost (0.2737) led individual models, followed by CatBoost (0.2779), Gradient Boosting (0.2910), and Random Forest (0.3105).',
+      'Combined all four models via performance-weighted log averaging (45% XGBoost, 32% CatBoost, 15% Gradient Boosting, 8% Random Forest), lowering validation RMSLE to 0.2722 overall.',
+      'Serialized all four trained regressors in models/ via train_ensemble.py powering the live Streamlit + Plotly Demand Studio with per-model predictions, 24h curves, and validation benchmarks.',
     ],
     modelBenchmarks: [
-      { name: '4-Model Ensemble', rmsle: 0.2591, tag: 'Best Overall' },
-      { name: 'XGBoost', rmsle: 0.2773, tag: 'Best Individual' },
-      { name: 'Gradient Boosting', rmsle: 0.2824, tag: 'Regressor' },
-      { name: 'CatBoost', rmsle: 0.2825, tag: 'Regressor' },
-      { name: 'Random Forest', rmsle: 0.44, tag: 'Baseline Bagging' },
+      { name: '4-Model Ensemble', rmsle: 0.2722, tag: 'Best Overall' },
+      { name: 'XGBoost', rmsle: 0.2737, tag: 'Best Individual' },
+      { name: 'CatBoost', rmsle: 0.2779, tag: 'Regressor' },
+      { name: 'Gradient Boosting', rmsle: 0.291, tag: 'Regressor' },
+      { name: 'Random Forest', rmsle: 0.3105, tag: 'Baseline Bagging' },
     ],
   },
   {
