@@ -62,21 +62,21 @@ export const PROJECTS = [
     category: 'Machine Learning',
     featured: false,
     summary:
-      'End-to-end hourly demand forecasting system comparing four boosting/bagging regressors on 10,886 historical records with target-leakage prevention and a Streamlit + Plotly app.',
+      'End-to-end hourly demand forecasting system benchmarking four boosting/bagging models (0.2591 RMSLE ensemble) and serving a lightweight VotingRegressor (GBDT + Ridge) in a live Streamlit + Plotly web studio.',
     stack: ['Python', 'Pandas', 'Scikit-learn', 'XGBoost', 'CatBoost', 'Streamlit', 'Plotly'],
     liveUrl: 'https://bikeren.streamlit.app/',
     githubUrl: 'https://github.com/ramborishi0318/Bike-Rental',
     metrics: [
       { label: 'Ensemble RMSLE', value: '0.2591' },
       { label: 'XGBoost RMSLE', value: '0.2773' },
-      { label: 'Train Rows', value: '10,886' },
-      { label: 'Test Rows', value: '6,493' },
+      { label: 'Live Dataset', value: '12,980 hrs' },
+      { label: 'Deployed Model', value: 'GBDT + Ridge' },
     ],
     highlights: [
-      'Engineered temporal features (hour, day, month, year, weekday) from datetime, removed target-leaking casual/registered columns, and applied log(count) normalization.',
-      'Evaluated four models on an 80:20 validation split (random_state=42) via RMSLE: XGBoost (0.2773) led individual models, followed by Gradient Boosting (0.2824), CatBoost (0.2825), and Random Forest (0.4400).',
-      'Averaged all four models into an ensemble reducing validation RMSLE to 0.2591, and retrained XGBoost on full data for 6,493 test predictions.',
-      'Persisted trained models as .pkl artifacts powering an interactive Streamlit + Plotly dashboard for live hourly demand scenarios.',
+      'Engineered temporal features (hour, day, month, year, weekday) from datetime, removed target-leaking casual/registered columns, and applied log1p(count) normalization.',
+      'Evaluated four models in the benchmark study on an 80:20 validation split (10,886 train / 6,493 test, random_state=42): XGBoost (0.2773), Gradient Boosting (0.2824), CatBoost (0.2825), and Random Forest (0.4400).',
+      'Averaged all four models into an ensemble reducing benchmark validation RMSLE to 0.2591 overall.',
+      'Trained and serialized a lightweight VotingRegressor (70% GradientBoostingRegressor + 30% Ridge, trained across 12,980 rows in tata.py) powering the live Streamlit + Plotly Demand Studio (with 24h model curves and 7-day planner).',
     ],
     modelBenchmarks: [
       { name: '4-Model Ensemble', rmsle: 0.2591, tag: 'Best Overall' },
