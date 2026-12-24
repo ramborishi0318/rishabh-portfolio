@@ -262,7 +262,7 @@ export default function ProjectModal({ project, onClose }) {
                     {BOT_EXCHANGES[botIdx].user}
                   </div>
                   <div className="rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-3 text-[var(--fg)]">
-                    <span className="text-[var(--accent)]">openai-bot:</span>{' '}
+                    <span className="text-[var(--accent)]">ai-bot (groq):</span>{' '}
                     {BOT_EXCHANGES[botIdx].bot}
                   </div>
                 </div>
