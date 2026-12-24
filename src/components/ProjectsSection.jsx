@@ -219,6 +219,17 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                           : 'Interactive Flow'}
                       </span>
                     </button>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="glass-surface inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-xs text-[var(--fg)] transition hover:border-[var(--border-strong)]"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
                     <a
                       href={project.githubUrl}
                       target="_blank"

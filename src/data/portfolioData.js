@@ -64,7 +64,7 @@ export const PROJECTS = [
     summary:
       'End-to-end hourly demand forecasting system comparing four boosting/bagging regressors on 10,886 historical records with target-leakage prevention and a Streamlit + Plotly app.',
     stack: ['Python', 'Pandas', 'Scikit-learn', 'XGBoost', 'CatBoost', 'Streamlit', 'Plotly'],
-    liveUrl: null,
+    liveUrl: 'https://bikeren.streamlit.app/',
     githubUrl: 'https://github.com/ramborishi0318/Bike-Rental',
     metrics: [
       { label: 'Ensemble RMSLE', value: '0.2591' },
