@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Check, Copy, Download, Github, Linkedin } from 'lucide-react';
+import { ArrowDownRight, Check, Copy, Github, Linkedin } from 'lucide-react';
 import BlurText from './BlurText';
 import Magnet from './Magnet';
 import { HERO_STATS, PROFILE } from '../data/portfolioData';
@@ -24,7 +24,7 @@ export default function Hero({ isDark, onCopyEmail, emailCopied }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
             </span>
-            <span className="font-mono text-[10.5px] leading-snug tracking-tight text-[var(--fg)] sm:text-xs">
+            <span className="font-mono text-xs leading-snug tracking-tight text-[var(--fg)]">
               {PROFILE.roleTag}
             </span>
           </motion.div>
@@ -34,13 +34,15 @@ export default function Hero({ isDark, onCopyEmail, emailCopied }) {
             initial={{ opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 text-[clamp(1.95rem,4.25vw,3.85rem)] font-medium leading-[1.04] tracking-[-0.04em] text-[var(--fg)] sm:mt-7"
+            className="mt-5 text-[clamp(1.85rem,3.45vw,3.45rem)] font-medium leading-[1.06] tracking-[-0.04em] text-[var(--fg)] sm:mt-7"
           >
-            <span className="block">{PROFILE.headlineTop}</span>
-            <span className="block font-serif italic font-normal tracking-[-0.025em] text-[var(--muted)]">
+            <span className="block lg:whitespace-nowrap">
+              Engineering <span className="whitespace-nowrap">full-stack</span>
+            </span>
+            <span className="block font-serif italic font-normal tracking-[-0.025em] text-[var(--muted)] lg:whitespace-nowrap">
               {PROFILE.headlineAccent}
             </span>
-            <span className="block">{PROFILE.headlineBottom}</span>
+            <span className="block lg:whitespace-nowrap">{PROFILE.headlineBottom}</span>
           </motion.h1>
 
           {/* Subheadline using React Bits BlurText */}
@@ -76,26 +78,14 @@ export default function Hero({ isDark, onCopyEmail, emailCopied }) {
             </Magnet>
 
             <a
-              href={PROFILE.resumePdf}
-              download="Rishabh_Singh_Resume.pdf"
-              className="glass-surface inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition hover:border-[var(--border-strong)] sm:px-5 sm:py-3"
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="glass-surface inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[var(--fg)] transition hover:border-[var(--border-strong)] sm:px-5 sm:py-3"
             >
-              <Download className="h-4 w-4 text-[var(--accent)]" />
-              <span>Download Resume</span>
+              <Github className="h-4 w-4 text-[var(--accent)]" />
+              <span>GitHub</span>
             </a>
-
-            <button
-              type="button"
-              onClick={onCopyEmail}
-              className="glass-surface inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono text-xs text-[var(--muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--fg)] sm:py-3"
-            >
-              {emailCopied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
-              )}
-              <span>{emailCopied ? 'Copied!' : 'Copy Email'}</span>
-            </button>
           </motion.div>
 
           {/* Quiet Social Strip */}
@@ -105,24 +95,27 @@ export default function Hero({ isDark, onCopyEmail, emailCopied }) {
             className="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs text-[var(--subtle)] sm:mt-7 sm:gap-5"
           >
             <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-[var(--fg)]"
-            >
-              <Github className="h-3.5 w-3.5" />
-              <span>github.com/ramborishi0318</span>
-            </a>
-            <span aria-hidden="true">·</span>
-            <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-[var(--fg)]"
+              className="inline-flex items-center gap-1.5 text-[var(--muted)] transition hover:text-[var(--fg)]"
             >
               <Linkedin className="h-3.5 w-3.5" />
               <span>LinkedIn</span>
             </a>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={onCopyEmail}
+              className="inline-flex items-center gap-1.5 text-[var(--muted)] transition hover:text-[var(--fg)]"
+            >
+              {emailCopied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-500" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
+              <span>{emailCopied ? 'Copied!' : 'Copy Email'}</span>
+            </button>
           </motion.div>
         </div>
 
@@ -134,10 +127,10 @@ export default function Hero({ isDark, onCopyEmail, emailCopied }) {
           className="relative flex min-w-0 items-center justify-center lg:col-span-6"
         >
           <div
-            className={`relative aspect-square w-full max-w-[340px] overflow-hidden sm:max-w-[430px] lg:max-w-[510px] ${
+            className={`relative aspect-square w-full max-w-[320px] overflow-hidden sm:max-w-[430px] lg:max-w-[510px] ${
               isDark
                 ? 'rounded-3xl'
-                : 'rounded-3xl border border-slate-900/10 bg-[#05060a] shadow-2xl'
+                : 'rounded-3xl border border-slate-900/12 bg-[#05060a] shadow-2xl'
             }`}
           >
             <img
@@ -164,11 +157,11 @@ export default function Hero({ isDark, onCopyEmail, emailCopied }) {
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-10 grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-3"
+        className="mt-10 grid gap-5 border-t border-[var(--border)] pt-6 sm:grid-cols-3 sm:gap-4"
       >
         {HERO_STATS.map((stat) => (
-          <div key={stat.label} className="flex items-baseline justify-between sm:block">
-            <div className="flex items-baseline gap-3">
+          <div key={stat.label} className="min-w-0">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <span className="tabular-nums font-mono text-xl font-semibold text-[var(--fg)] sm:text-2xl">
                 {stat.value}
               </span>
@@ -176,7 +169,7 @@ export default function Hero({ isDark, onCopyEmail, emailCopied }) {
                 {stat.label}
               </span>
             </div>
-            <p className="mt-1 text-xs text-[var(--muted)]">{stat.detail}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">{stat.detail}</p>
           </div>
         ))}
       </motion.div>

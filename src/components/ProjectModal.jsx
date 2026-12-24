@@ -94,6 +94,11 @@ export default function ProjectModal({ project, onClose }) {
                   {project.title}
                 </h3>
                 <p className="mt-1 text-sm text-[var(--muted)]">{project.subtitle}</p>
+                {project.role && (
+                  <p className="mt-1.5 font-mono text-xs text-[var(--accent)]">
+                    {project.role}
+                  </p>
+                )}
               </div>
               <button
                 type="button"
@@ -106,13 +111,17 @@ export default function ProjectModal({ project, onClose }) {
             </div>
 
             {/* Key Metrics Strip */}
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div
+              className={`mt-5 grid gap-3 ${
+                project.metrics.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'
+              }`}
+            >
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-2xl border border-[var(--border)] bg-black/20 p-3.5 dark:bg-white/[0.02]"
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--tile-bg)] p-3.5"
                 >
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--subtle)]">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[var(--subtle)]">
                     {m.label}
                   </div>
                   <div className="tabular-nums mt-1 text-lg font-semibold text-[var(--fg)]">
@@ -124,13 +133,13 @@ export default function ProjectModal({ project, onClose }) {
 
             {/* Interactive Module per Project */}
             {project.id === 'twittersense-ai' && (
-              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-black/25 p-5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--panel-bg)] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
                     <Layers className="h-3.5 w-3.5" />
-                    System Pipeline & Contract Alignment
+                    System Pipeline &amp; Contract Alignment
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--muted)]">
+                  <span className="font-mono text-xs text-[var(--muted)]">
                     Interactive Overview
                   </span>
                 </div>
@@ -138,9 +147,9 @@ export default function ProjectModal({ project, onClose }) {
                   {project.architecture.map((node, i) => (
                     <div
                       key={node.step}
-                      className="rounded-xl border border-[var(--border)] bg-white/[0.03] p-3.5"
+                      className="rounded-xl border border-[var(--border)] bg-[var(--tile-bg)] p-3.5"
                     >
-                      <div className="font-mono text-[11px] text-[var(--accent)]">
+                      <div className="font-mono text-xs text-[var(--accent)]">
                         0{i + 1} // {node.step}
                       </div>
                       <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
@@ -153,13 +162,13 @@ export default function ProjectModal({ project, onClose }) {
             )}
 
             {project.id === 'bike-rental' && (
-              <div className="mt-6 space-y-5 rounded-2xl border border-[var(--border)] bg-black/25 p-5">
+              <div className="mt-6 space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--panel-bg)] p-5">
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
                       Validation RMSLE Benchmark (Lower is Better)
                     </span>
-                    <span className="font-mono text-[11px] text-[var(--muted)]">
+                    <span className="font-mono text-xs text-[var(--muted)]">
                       80:20 Split · random_state=42
                     </span>
                   </div>
@@ -169,10 +178,10 @@ export default function ProjectModal({ project, onClose }) {
                       const isBest = model.name === '4-Model Ensemble';
                       return (
                         <div key={model.name} className="space-y-1">
-                          <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center justify-between gap-2 text-xs">
                             <span className="font-medium text-[var(--fg)]">
                               {model.name}{' '}
-                              <span className="ml-1.5 font-mono text-[10px] text-[var(--accent)]">
+                              <span className="ml-1.5 font-mono text-xs text-[var(--accent)]">
                                 [{model.tag}]
                               </span>
                             </span>
@@ -180,10 +189,10 @@ export default function ProjectModal({ project, onClose }) {
                               {model.rmsle.toFixed(4)}
                             </span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--track-bg)]">
                             <div
                               className={`h-full rounded-full transition-all duration-500 ${
-                                isBest ? 'bg-[var(--accent)]' : 'bg-slate-400/70'
+                                isBest ? 'bg-[var(--accent)]' : 'bg-[var(--subtle)]'
                               }`}
                               style={{ width: `${widthPct}%` }}
                             />
@@ -196,7 +205,7 @@ export default function ProjectModal({ project, onClose }) {
 
                 {/* Interactive Scenario Switcher */}
                 <div className="border-t border-[var(--border)] pt-4">
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
                     Explore Demand Scenarios (From Report)
                   </div>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -215,7 +224,7 @@ export default function ProjectModal({ project, onClose }) {
                       </button>
                     ))}
                   </div>
-                  <div className="mt-3 rounded-xl border border-[var(--border)] bg-white/[0.03] p-3.5">
+                  <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--tile-bg)] p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono text-xs text-[var(--accent)]">
                         {DEMAND_SCENARIOS[scenarioIdx].conditions}
@@ -233,8 +242,8 @@ export default function ProjectModal({ project, onClose }) {
             )}
 
             {project.id === 'telegram-chatbot' && (
-              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-black/25 p-5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--panel-bg)] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
                     <Terminal className="h-3.5 w-3.5" />
                     Interactive Bot Flow Preview
@@ -245,7 +254,7 @@ export default function ProjectModal({ project, onClose }) {
                         key={i}
                         type="button"
                         onClick={() => setBotIdx(i)}
-                        className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] transition ${
+                        className={`rounded-full px-2.5 py-0.5 font-mono text-xs transition ${
                           botIdx === i
                             ? 'bg-[var(--fg)] text-[var(--bg)]'
                             : 'border border-[var(--border)] text-[var(--muted)]'
@@ -257,11 +266,11 @@ export default function ProjectModal({ project, onClose }) {
                   </div>
                 </div>
                 <div className="mt-3.5 space-y-2.5 font-mono text-xs">
-                  <div className="rounded-xl border border-[var(--border)] bg-white/[0.04] p-3 text-[var(--fg)]">
+                  <div className="rounded-xl border border-[var(--border)] bg-[var(--tile-bg)] p-3 text-[var(--fg)]">
                     <span className="text-[var(--accent)]">user@telegram:</span>{' '}
                     {BOT_EXCHANGES[botIdx].user}
                   </div>
-                  <div className="rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-3 text-[var(--fg)]">
+                  <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--accent-soft)] p-3 text-[var(--fg)]">
                     <span className="text-[var(--accent)]">ai-bot (groq):</span>{' '}
                     {BOT_EXCHANGES[botIdx].bot}
                   </div>
@@ -276,7 +285,7 @@ export default function ProjectModal({ project, onClose }) {
               </h4>
               <ul className="mt-3 space-y-2.5">
                 {project.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--fg)]/90">
+                  <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--fg)]">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
                     <span>{item}</span>
                   </li>

@@ -39,7 +39,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-architectural-grid text-[var(--fg)] transition-colors duration-300">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg)] bg-architectural-grid text-[var(--fg)] transition-colors duration-300">
       {/* Grain + Interactive Particle Backdrop */}
       <div className="grain-overlay" aria-hidden="true" />
       <ParticleField isDark={isDark} />

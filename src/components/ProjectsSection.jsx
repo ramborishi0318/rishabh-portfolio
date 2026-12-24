@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Expand, Github } from 'lucide-react';
+import Magnet from './Magnet';
 import SpotlightCard from './SpotlightCard';
 import { PROJECTS } from '../data/portfolioData';
 
@@ -55,6 +56,11 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                 <p className="mt-1 font-mono text-xs text-[var(--muted)]">
                   {featured.subtitle}
                 </p>
+                {featured.role && (
+                  <p className="mt-2 inline-flex rounded-full border border-[var(--border)] bg-[var(--panel-bg)] px-3 py-1 font-mono text-xs text-[var(--accent)]">
+                    {featured.role}
+                  </p>
+                )}
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
                   {featured.summary}
                 </p>
@@ -63,7 +69,7 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                   {featured.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-[var(--border)] px-3 py-1 font-mono text-xs text-[var(--fg)]/85"
+                      className="rounded-full border border-[var(--border)] px-3 py-1 font-mono text-xs text-[var(--fg)]"
                     >
                       {tech}
                     </span>
@@ -71,25 +77,27 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                 </div>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
+                  {featured.liveUrl && (
+                    <Magnet padding={45} magnetStrength={4} maxOffset={8}>
+                      <a
+                        href={featured.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-5 py-2.5 text-sm font-medium text-[var(--bg)] transition hover:opacity-90"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </Magnet>
+                  )}
                   <button
                     type="button"
                     onClick={() => onSelectProject(featured)}
-                    className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-5 py-2.5 text-sm font-medium text-[var(--bg)] transition hover:opacity-90"
+                    className="glass-surface inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[var(--fg)] transition hover:border-[var(--border-strong)]"
                   >
                     <Expand className="h-4 w-4" />
                     <span>Inspect Architecture</span>
                   </button>
-                  {featured.liveUrl && (
-                    <a
-                      href={featured.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="glass-surface inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[var(--fg)] transition hover:border-[var(--border-strong)]"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  )}
                   <a
                     href={featured.githubUrl}
                     target="_blank"
@@ -102,20 +110,24 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                 </div>
               </div>
 
-              {/* Simulated Telemetry Preview Panel */}
-              <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-black/30 p-5 dark:bg-white/[0.02] lg:col-span-5">
-                <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 font-mono text-[11px] text-[var(--muted)]">
+              {/* Theme-Aware System Telemetry Preview Panel */}
+              <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--panel-bg)] p-5 lg:col-span-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3 font-mono text-xs text-[var(--muted)]">
                   <span>SYSTEM TELEMETRY</span>
                   <span className="text-[var(--accent)]">REACT 19 + FASTAPI</span>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-3">
+                <div
+                  className={`mt-4 grid gap-3 ${
+                    featured.metrics.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2'
+                  }`}
+                >
                   {featured.metrics.map((m) => (
                     <div
                       key={m.label}
-                      className="rounded-xl border border-[var(--border)] bg-white/[0.02] p-3"
+                      className="rounded-xl border border-[var(--border)] bg-[var(--tile-bg)] p-3"
                     >
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--subtle)]">
+                      <div className="font-mono text-xs text-[var(--subtle)]">
                         {m.label}
                       </div>
                       <div className="tabular-nums mt-1 font-mono text-lg font-semibold text-[var(--fg)]">
@@ -125,14 +137,14 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                   ))}
                 </div>
 
-                <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-4">
+                <div className="mt-4 space-y-2.5 border-t border-[var(--border)] pt-4">
                   {featured.architecture.map((layer) => (
                     <div
                       key={layer.step}
-                      className="flex items-center justify-between gap-2 text-xs"
+                      className="flex flex-col gap-0.5 text-xs sm:grid sm:grid-cols-[96px_1fr] sm:items-baseline sm:gap-3"
                     >
                       <span className="font-mono text-[var(--accent)]">{layer.step}</span>
-                      <span className="truncate text-[var(--muted)]">{layer.detail}</span>
+                      <span className="leading-relaxed text-[var(--muted)]">{layer.detail}</span>
                     </div>
                   ))}
                 </div>
@@ -159,7 +171,7 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                 className="flex h-full flex-col justify-between border border-[var(--border)] !p-6 sm:!p-8"
               >
                 <div>
-                  <div className="flex items-center justify-between font-mono text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                     <span className="text-[var(--accent)]">
                       [{project.index}] {project.category}
                     </span>
@@ -181,9 +193,9 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                     {project.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="rounded-xl border border-[var(--border)] bg-black/20 p-2.5 dark:bg-white/[0.02]"
+                        className="rounded-xl border border-[var(--border)] bg-[var(--tile-bg)] p-2.5"
                       >
-                        <div className="font-mono text-[10px] text-[var(--subtle)]">
+                        <div className="font-mono text-xs text-[var(--subtle)]">
                           {m.label}
                         </div>
                         <div className="tabular-nums mt-0.5 font-mono text-sm font-semibold text-[var(--fg)]">
@@ -199,7 +211,7 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)]"
+                        className="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono text-xs text-[var(--muted)]"
                       >
                         {tech}
                       </span>

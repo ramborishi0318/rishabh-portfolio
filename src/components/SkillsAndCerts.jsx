@@ -75,9 +75,9 @@ export default function SkillsAndCerts() {
               transition={{ duration: 0.4, delay: idx * 0.04 }}
               className="glass-surface rounded-3xl p-6"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <h3 className="text-base font-medium text-[var(--fg)]">{group.category}</h3>
-                <span className="font-mono text-[11px] text-[var(--accent)]">
+                <span className="font-mono text-xs text-[var(--accent)]">
                   {group.domain}
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function SkillsAndCerts() {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-[var(--border)] bg-black/15 px-3 py-1 font-mono text-xs text-[var(--fg)]/85 dark:bg-white/[0.03]"
+                    className="rounded-full border border-[var(--border)] bg-[var(--tile-bg)] px-3 py-1 font-mono text-xs text-[var(--fg)]"
                   >
                     {item}
                   </span>
@@ -123,7 +123,7 @@ export default function SkillsAndCerts() {
                 onChange={(e) => setCertQuery(e.target.value)}
                 placeholder="Search title, issuer, ID..."
                 aria-label="Filter certifications"
-                className="w-44 bg-transparent text-xs text-[var(--fg)] placeholder:text-[var(--subtle)] focus:outline-none"
+                className="w-full bg-transparent text-xs text-[var(--fg)] placeholder:text-[var(--subtle)] focus:outline-none sm:w-48"
               />
             </div>
           </div>
@@ -161,11 +161,11 @@ export default function SkillsAndCerts() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--accent)]">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--accent)]">
                     <Award className="h-3.5 w-3.5" />
                     {cert.issuer}
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--muted)]">
+                  <span className="font-mono text-xs text-[var(--muted)]">
                     {cert.issued}
                   </span>
                 </div>
@@ -174,7 +174,7 @@ export default function SkillsAndCerts() {
                 </h3>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3.5 font-mono text-[11px] text-[var(--muted)]">
+              <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3.5 font-mono text-xs text-[var(--muted)]">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
                   {cert.id}

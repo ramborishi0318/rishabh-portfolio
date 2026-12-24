@@ -107,8 +107,8 @@ export default function ResearchSection() {
             </div>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-[var(--border)] bg-black/20 p-4 dark:bg-white/[0.02]">
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--subtle)]">
+          <div className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--panel-bg)] p-4">
+            <div className="font-mono text-xs uppercase tracking-wider text-[var(--subtle)]">
               Core Engineering Focus
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">

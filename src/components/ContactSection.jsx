@@ -152,7 +152,7 @@ export default function ContactSection({ onCopyEmail, emailCopied }) {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Alex Rivera"
-                  className="w-full rounded-2xl border border-[var(--border)] bg-black/20 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--subtle)] focus:border-[var(--accent)] focus:outline-none dark:bg-white/[0.03]"
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--tile-bg)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--subtle)] focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
               <div>
@@ -169,7 +169,7 @@ export default function ContactSection({ onCopyEmail, emailCopied }) {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="alex@company.com"
-                  className="w-full rounded-2xl border border-[var(--border)] bg-black/20 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--subtle)] focus:border-[var(--accent)] focus:outline-none dark:bg-white/[0.03]"
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--tile-bg)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--subtle)] focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
             </div>
@@ -188,7 +188,7 @@ export default function ContactSection({ onCopyEmail, emailCopied }) {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Tell me about the role, project, or collaboration..."
-                className="w-full resize-none rounded-2xl border border-[var(--border)] bg-black/20 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--subtle)] focus:border-[var(--accent)] focus:outline-none dark:bg-white/[0.03]"
+                className="w-full resize-none rounded-2xl border border-[var(--border)] bg-[var(--tile-bg)] px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--subtle)] focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
 

@@ -27,6 +27,7 @@ export const PROJECTS = [
     index: '01',
     title: 'TwitterSense-AI',
     subtitle: 'Social Media Intelligence Platform',
+    role: 'My role: React/Vite frontend',
     period: 'Nov 2026 · Team of 5 · KIIT',
     category: 'Full-Stack + NLP',
     featured: true,
@@ -39,7 +40,6 @@ export const PROJECTS = [
       { label: 'Posts / Profile', value: '100' },
       { label: 'Topic Classes', value: '36' },
       { label: 'Synthetic Acc.', value: '~73%' },
-      { label: 'API Timeout', value: '120s' },
     ],
     highlights: [
       'Built the React 19 + Vite frontend to analyze up to 100 recent public X posts per profile and rank top topic accounts.',

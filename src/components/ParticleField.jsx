@@ -50,8 +50,8 @@ export default function ParticleField({ isDark }) {
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const baseDot = isDark ? 'rgba(226, 232, 240, 0.28)' : 'rgba(15, 23, 42, 0.18)';
-      const accentDot = isDark ? 'rgba(56, 189, 248, 0.65)' : 'rgba(2, 132, 199, 0.55)';
+      const baseDot = isDark ? 'rgba(226, 232, 240, 0.28)' : 'rgba(15, 23, 42, 0.24)';
+      const accentDot = isDark ? 'rgba(56, 189, 248, 0.65)' : 'rgba(2, 132, 199, 0.65)';
       const lineStroke = isDark ? '56, 189, 248' : '2, 132, 199';
 
       for (let i = 0; i < particles.length; i++) {

@@ -235,7 +235,7 @@ export default function CommandPalette({
                           <div className="text-sm font-medium text-[var(--fg)]">
                             {item.label}
                           </div>
-                          <div className="font-mono text-[11px] text-[var(--subtle)]">
+                          <div className="font-mono text-xs text-[var(--subtle)]">
                             {item.group}
                           </div>
                         </div>
